@@ -37,6 +37,11 @@ resource "aws_cloudwatch_log_group" "lambda" {
   retention_in_days = 14
 }
 
+resource "aws_cloudwatch_log_group" "api_access" {
+  name              = "/aws/apigateway/${var.project_name}-http"
+  retention_in_days = 14
+}
+
 data "aws_iam_policy_document" "lambda" {
   statement {
     actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
@@ -98,6 +103,17 @@ resource "aws_apigatewayv2_stage" "default" {
   default_route_settings {
     throttling_burst_limit = 5
     throttling_rate_limit  = 2
+  }
+
+  access_log_settings {
+  destination_arn = aws_cloudwatch_log_group.api_access.arn
+
+  format = jsonencode({
+    requestId        = "$context.requestId"
+    routeKey         = "$context.routeKey"
+    status           = "$context.status"
+    integrationStatus = "$context.integration.status"
+  })
   }
 }
 

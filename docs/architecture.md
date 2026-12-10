@@ -21,9 +21,9 @@ AWS IAM authenticated client (SigV4)
 
 ## Threats and next milestones
 
-| Threat | Current control | Future verification |
+| Threat | Current control | Verification status / next step |
 |---|---|---|
-| Unauthenticated client | AWS_IAM on API routes | Verify unsigned request fails with 403 |
+| Unauthenticated client | AWS_IAM on API routes | Completed: unsigned request returned 403 |
 | Excessive IAM access | Narrow Lambda actions/resources | Test Deny and least privilege |
 | Unexpected cost | Throttling, manual deployment | Configure AWS Budgets and teardown |
 | Data loss | DynamoDB PITR | Restoration drill |
@@ -32,4 +32,4 @@ AWS IAM authenticated client (SigV4)
 
 ## Constraints
 
-Not production-ready or deployed. Real AWS usage may incur charges. Initial Terraform backend is local for learning; never commit state. Add secure remote backend and state locking before team/CI deployments. Do not store work/customer data.
+Initial infrastructure deployed and unauthenticated API access tested. The application is not production-ready; authenticated functionality, monitoring and recovery procedures remain to be verified. Real AWS usage may incur charges. Initial Terraform backend is local for learning; never commit state. Add secure remote backend and state locking before team/CI deployments. Do not store work/customer data.
