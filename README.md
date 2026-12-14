@@ -44,7 +44,7 @@ Details and threat model: [docs/architecture.md](docs/architecture.md).
 - `app/handler.py`: create/read items and a health endpoint.
 - `tests/test_handler.py`: unit tests without an AWS account.
 - `infra/terraform/`: AWS resources managed through Terraform.
-- `.github/workflows/tests.yml`: tests only; no deployment or cloud credentials.
+- `.github/workflows/tests.yml`: Python tests and Terraform checks; no deployment or cloud credentials.
 - `docs/`: architecture and control rationale.
 
 ## Test locally
