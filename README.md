@@ -76,6 +76,26 @@ terraform output
 
 All API routes are protected with AWS IAM authorisation. An unsigned HTTP call is **expected to fail**. To test successful calls, provision an authorised client principal with narrowly scoped `execute-api:Invoke`, and send a properly SigV4-signed request.
 
+### Verify the deployed API
+
+With the required AWS credentials available in the standard Botocore credential chain, run the opt-in smoke test from the repository root:
+
+```bash
+python scripts/api_smoke_test.py \
+  --endpoint "$(terraform -chdir=infra/terraform output -raw api_base_url)" \
+  --region ap-southeast-2
+```
+
+On Windows PowerShell, use:
+
+```powershell
+python scripts\api_smoke_test.py `
+  --endpoint (terraform -chdir=infra/terraform output -raw api_base_url) `
+  --region ap-southeast-2
+```
+
+Use `--profile security-lab` to select a named AWS CLI profile. The principal must be authorised to invoke all three routes; the Lambda execution role must retain its scoped DynamoDB permissions. The test checks that unsigned requests receive HTTP 403, then signs requests to check health, create one item, and retrieve it. It creates one uniquely named DynamoDB item per run and does not delete it. This script is intentionally not run by CI and requires no AWS credentials for the unit test suite.
+
 After your exercise:
 
 ```bash

@@ -52,3 +52,26 @@ Content-Type: application/json
 - Review CloudWatch application logs.
 - Examine IAM policy scope and API Gateway routes.
 - Document cost controls and environment teardown.
+
+## TODO — Run the live API smoke test
+
+The opt-in smoke test has unit coverage but has **not** yet been run against AWS. Pick up here next time:
+
+1. Confirm the Terraform deployment is active and obtain the API endpoint:
+
+   ```powershell
+   terraform -chdir=infra/terraform output -raw api_base_url
+   ```
+
+2. Ensure the selected AWS profile has `execute-api:Invoke` permission for the API's three routes, and that the Lambda role can access the DynamoDB table.
+3. From the repository root, run:
+
+   ```powershell
+   python scripts\api_smoke_test.py `
+     --endpoint (terraform -chdir=infra/terraform output -raw api_base_url) `
+     --region ap-southeast-2 `
+     --profile security-lab
+   ```
+
+4. Confirm unsigned requests return HTTP 403 and signed health/create/read requests pass. The test creates one DynamoDB item and does not delete it.
+5. Append the run date, outcome, and any failures here. Do not record credentials or signed request headers.
