@@ -61,7 +61,7 @@ python -m pytest -q
 
 ## Deploy intentionally (not automatic)
 
-Requires a personal AWS account, Terraform >= 1.6, an authenticated AWS profile and appropriate provisioning permissions. **AWS resources can incur costs.** Configure billing alerts first.
+Requires a personal AWS account, Terraform >= 1.6, an authenticated AWS profile and appropriate provisioning permissions, including AWS Budgets permissions. **AWS resources can incur costs.** Configure billing alerts first.
 
 ```bash
 cd infra/terraform
@@ -73,6 +73,17 @@ terraform plan -out=local.tfplan
 terraform apply local.tfplan
 terraform output
 ```
+
+Terraform also creates an account-wide monthly cost budget (default: **USD 10**). It sends no email unless you configure a recipient. To enable the default actual-cost alert at 80% and forecast alert at 100%, create `infra/terraform/terraform.tfvars` locally:
+
+```hcl
+budget_notification_email          = "you@example.com"
+monthly_budget_limit               = 10
+budget_actual_alert_threshold      = 80
+budget_forecast_alert_threshold    = 100
+```
+
+The `.tfvars` file is git-ignored; do not commit a real email address. Adjust the amount and thresholds for your account. This budget is account-wide, so it includes costs outside this project. AWS Budgets reports and alerts on estimated costs; it does **not** stop resources or cap spending, and notifications may be delayed. Check billing directly and destroy lab resources when finished.
 
 All API routes are protected with AWS IAM authorisation. An unsigned HTTP call is **expected to fail**. To test successful calls, provision an authorised client principal with narrowly scoped `execute-api:Invoke`, and send a properly SigV4-signed request.
 

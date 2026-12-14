@@ -25,7 +25,7 @@ AWS IAM authenticated client (SigV4)
 |---|---|---|
 | Unauthenticated client | AWS_IAM on API routes | Completed: unsigned request returned 403 |
 | Excessive IAM access | Narrow Lambda actions/resources | Test Deny and least privilege |
-| Unexpected cost | Throttling, manual deployment | Configure AWS Budgets and teardown |
+| Unexpected cost | Monthly account-wide AWS Budget (USD 10 default; email alerts opt-in), throttling, manual deployment | Configure an alert recipient; review budget notifications and tear down lab resources |
 | Data loss | DynamoDB PITR | Restoration drill |
 | Supply chain issues | Basic Python tests | Add dependency and IaC scanning |
 | Undetected abuse | Lambda logging | Add alarms, metrics and dashboards |
